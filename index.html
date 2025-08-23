@@ -1,49 +1,62 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>My Website</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #3498db, #9b59b6);
+      color: white;
+      text-align: center;
+      padding: 50px;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: #e74c3c;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #c0392b;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
 </head>
 <body>
-  <h2>Find Flights</h2>
-  <form id="flightForm">
-    <label>Origin (IATA Code):</label>
-    <input type="text" name="origin" required><br><br>
+  <h1>🚀 Welcome to My GitHub Website</h1>
+  <p>This is my first site hosted with GitHub Pages.</p>
+  <button onclick="alert('Thanks for visiting!')">Click Me</button>
 
-    <label>Destination (IATA Code):</label>
-    <input type="text" name="destination" required><br><br>
-
-    <label>Departure Date:</label>
-    <input type="date" name="departureDate" required><br><br>
-
-    <label>Return Date:</label>
-    <input type="date" name="returnDate" required><br><br>
-
-    <label>Adults:</label>
-    <input type="number" name="adults" value="1" required><br><br>
-
-    <button type="submit">Search Flights</button>
-  </form>
-
-  <h3>Results:</h3>
-  <pre id="results"></pre>
-
-  <script>
-    document.getElementById("flightForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const formData = Object.fromEntries(new FormData(e.target).entries());
-
-      const response = await fetch("https://admincloud.app.n8n.cloud/webhook-test/flight-search", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
-
-      const result = await response.json();
-      document.getElementById("results").textContent = JSON.stringify(result, null, 2);
-    });
-  </script>
+  <footer>
+    &copy; 2025 My Website | Powered by GitHub Pages
+  </footer>
 </body>
 </html>
